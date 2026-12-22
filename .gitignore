@@ -1,0 +1,10 @@
+server/target/
+*.iml
+*.pem
+*.tar
+*.env
+.idea/
+.vscode/
+.DS_Store
+.env
+kubeconfig*

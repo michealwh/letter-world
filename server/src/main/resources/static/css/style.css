@@ -1,0 +1,547 @@
+:root {
+  --sky-top: #241d45;
+  --sky-mid: #4a3266;
+  --sky-low: #8a4f6e;
+  --ink: #1f1b33;
+  --paper: #eef2f8;
+  --airmail-red: #c9343f;
+  --airmail-blue: #2a58a6;
+  --ruled: rgba(42, 88, 166, 0.16);
+  --panel: rgba(31, 27, 51, 0.78);
+
+  --ui: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --hand: "Caveat", "Segoe Print", cursive;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  font-family: var(--ui);
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-low) 100%) fixed;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--airmail-blue);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------ airmail letter */
+
+.airmail {
+  margin: 0;
+  padding: 9px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--airmail-red) 0 14px,
+    var(--paper) 14px 22px,
+    var(--airmail-blue) 22px 36px,
+    var(--paper) 36px 44px
+  );
+  box-shadow: 0 24px 50px rgba(12, 8, 30, 0.5);
+}
+
+.paper {
+  background: var(--paper);
+  border-radius: 2px;
+  padding: 28px 28px 24px;
+}
+
+h1,
+h2 {
+  font-family: var(--hand);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+
+h1 {
+  font-size: 64px;
+}
+
+h2 {
+  font-size: 40px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin: 18px 0 6px;
+}
+
+input {
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  padding: 10px 12px;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+}
+
+.field-help {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #4d4766;
+}
+
+.error {
+  min-height: 1.45em;
+  margin: 10px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--airmail-red);
+}
+
+button {
+  font: inherit;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 11px 20px;
+  color: var(--paper);
+  background: var(--airmail-blue);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #234b8f;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+button.quiet {
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0 5px;
+  margin: 0 2px;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 3px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+/* ------------------------------------------------------------ join screen */
+
+#join {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#join-form {
+  width: min(440px, 100%);
+  transform: rotate(-1.2deg);
+}
+
+#join .lede {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 17px;
+}
+
+#join-btn {
+  width: 100%;
+  margin-top: 6px;
+}
+
+/* ------------------------------------------------------------ HUD */
+
+#hud {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 10px 14px;
+  font-size: 14px;
+  color: var(--paper);
+  background: var(--panel);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+#hud p {
+  margin: 0;
+}
+
+#hud .dim {
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+#hud .dim:empty {
+  display: none;
+}
+
+#help {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--paper);
+  background: var(--panel);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+#help kbd + kbd {
+  margin-left: 0;
+}
+
+#hint {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(12, 8, 30, 0.35);
+  pointer-events: none;
+}
+
+/* A postage stamp: red with a perforated paper edge. */
+#write-btn {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  padding: 16px 20px;
+  font-size: 17px;
+  background: var(--airmail-red);
+  outline: 3px dotted var(--paper);
+  outline-offset: -8px;
+  transform: rotate(2deg);
+  box-shadow: 0 8px 20px rgba(12, 8, 30, 0.45);
+}
+
+#write-btn:hover {
+  background: #b02a35;
+}
+
+#write-btn:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+#status {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 16px;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--airmail-red);
+  border-radius: 6px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 80px;
+  max-width: calc(100% - 32px);
+  margin: 0;
+  padding: 10px 18px;
+  font-weight: 700;
+  color: var(--paper);
+  background: var(--ink);
+  border-radius: 6px;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.2s, transform 0.2s;
+  pointer-events: none;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ------------------------------------------------------------ dialogs */
+
+dialog {
+  width: min(520px, calc(100% - 32px));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+dialog::backdrop {
+  background: rgba(20, 14, 40, 0.55);
+}
+
+.letter {
+  position: relative;
+}
+
+.handwriting {
+  font-family: var(--hand);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 35px;
+  color: #22285a;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 34px, var(--ruled) 34px 35px);
+  background-attachment: local;
+}
+
+#reader-text {
+  margin: 8px 0 0;
+  padding-right: 64px;
+  max-height: 52vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.signature {
+  margin: 14px 0 0;
+  font-family: var(--hand);
+  font-size: 26px;
+}
+
+.signature strong {
+  font-weight: 700;
+}
+
+.meta {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #4d4766;
+}
+
+/* Circular postmark with the pinned date. */
+.postmark {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 78px;
+  height: 78px;
+  display: grid;
+  place-items: center;
+  border: 2px solid rgba(42, 88, 166, 0.55);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px rgba(42, 88, 166, 0.35);
+  transform: rotate(14deg);
+  color: rgba(42, 88, 166, 0.75);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  white-space: pre-line;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  resize: vertical;
+  min-height: 140px;
+}
+
+textarea:focus-visible {
+  outline: 2px solid var(--airmail-blue);
+  outline-offset: 4px;
+}
+
+.count {
+  margin: 4px 0 0;
+  font-size: 13px;
+  text-align: right;
+  color: #4d4766;
+}
+
+.count.near {
+  color: var(--airmail-red);
+  font-weight: 700;
+}
+
+   .ideas {
+     margin-top: 12px;
+   }
+
+   #ideas-btn {
+     padding: 4px 0;
+     font-size: 15px;
+   }
+
+   .ideas-status {
+     margin: 4px 0 0;
+     font-size: 14px;
+     color: #4d4766;
+   }
+
+   .ideas-status:empty {
+     display: none;
+   }
+
+   .ideas-list {
+     display: grid;
+     gap: 6px;
+     margin: 8px 0 0;
+     padding: 0;
+     list-style: none;
+   }
+
+   .ideas-list button {
+     width: 100%;
+     padding: 6px 12px;
+     font-family: var(--hand);
+     font-size: 22px;
+     font-weight: 500;
+     line-height: 1.2;
+     text-align: left;
+     color: #22285a;
+     background: #fff;
+     border: 2px dashed rgba(42, 88, 166, 0.45);
+   }
+
+   .ideas-list button:hover {
+     background: #f4f7fc;
+     border-color: var(--airmail-blue);
+   }
+
+/* ------------------------------------------------------------ touch controls */
+
+#touch {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+#touch .pad {
+  display: flex;
+  gap: 12px;
+}
+
+#touch button {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  font-size: 22px;
+  color: var(--paper);
+  background: rgba(31, 27, 51, 0.55);
+  border: 2px solid rgba(238, 242, 248, 0.5);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#touch button.pressed {
+  background: rgba(42, 88, 166, 0.85);
+}
+
+/* On touch screens the write button sits above the jump pad. */
+@media (pointer: coarse) {
+  #write-btn {
+    bottom: 104px;
+  }
+
+  #hint {
+    bottom: 104px;
+  }
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: 52px;
+  }
+
+  .paper {
+    padding: 22px 20px 20px;
+  }
+
+  #hud {
+    font-size: 13px;
+    padding: 8px 10px;
+  }
+
+  #help {
+    display: none;
+  }
+
+  .postmark {
+    width: 64px;
+    height: 64px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #toast {
+    transition: none;
+  }
+}

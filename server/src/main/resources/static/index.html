@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Letter World</title>
+  <meta name="description" content="Walk around a shared town wall, read notes other players left, and pin your own.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/phaser@3.90.0/dist/phaser.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+
+  <!-- Join screen -->
+  <main id="join">
+    <form id="join-form" class="airmail" novalidate>
+      <div class="paper">
+        <h1>Letter World</h1>
+        <p class="lede">A long town wall covered in notes from strangers. Walk along it, read what people left, and pin one of your own.</p>
+        <label for="username">Your name</label>
+        <input id="username" name="username" maxlength="16" autocomplete="nickname"
+               autocapitalize="off" spellcheck="false" placeholder="e.g. night_owl" required>
+        <p class="field-help">3–16 letters, numbers, _ or -. Other players see it on your notes.</p>
+        <p id="join-error" class="error" role="alert"></p>
+        <button id="join-btn" type="submit">Enter Letter World</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- In-game HUD -->
+  <aside id="hud" hidden>
+    <p id="hud-online"></p>
+    <p id="hud-notes"></p>
+    <p id="hud-ping" class="dim"></p>
+    <p id="hud-server" class="dim"></p>
+  </aside>
+
+  <p id="help" hidden><kbd>←</kbd><kbd>→</kbd> walk <kbd>Space</kbd> jump <kbd>↓</kbd> drop down <kbd>N</kbd> write <kbd>E</kbd> read</p>
+  <p id="hint" hidden></p>
+  <button id="write-btn" type="button" hidden>Write a note</button>
+  <p id="status" role="status" hidden></p>
+  <p id="toast" role="status" aria-live="polite"></p>
+
+  <div id="touch" hidden>
+    <div class="pad">
+      <button type="button" data-key="left" aria-label="Walk left">◀</button>
+      <button type="button" data-key="right" aria-label="Walk right">▶</button>
+    </div>
+    <div class="pad">
+      <button type="button" data-key="down" aria-label="Drop down">▼</button>
+      <button type="button" data-key="jump" aria-label="Jump">▲</button>
+    </div>
+  </div>
+
+  <!-- Reading a note -->
+  <dialog id="reader" aria-labelledby="reader-number">
+    <div class="airmail">
+      <article class="paper letter">
+        <div class="postmark" aria-hidden="true"><span id="reader-date-stamp"></span></div>
+        <h2 id="reader-number" class="visually-hidden"></h2>
+        <p id="reader-text" class="handwriting"></p>
+        <p class="signature">from <strong id="reader-author"></strong></p>
+        <p class="meta">Pinned <time id="reader-date"></time></p>
+        <div class="actions">
+          <button id="reader-close" type="button">Close</button>
+        </div>
+      </article>
+    </div>
+  </dialog>
+
+  <!-- Writing a note -->
+  <dialog id="composer" aria-labelledby="composer-title">
+    <form id="composer-form" class="airmail">
+      <div class="paper letter">
+        <h2 id="composer-title">Write a note</h2>
+        <p class="field-help">It's pinned to the wall where you're standing, signed with your name. Anyone who walks by can read it.</p>
+        <div id="ideas" class="ideas" hidden>
+          <button id="ideas-btn" type="button" class="quiet">Suggest ideas</button>
+          <p id="ideas-status" class="ideas-status" role="status"></p>
+          <ul id="ideas-list" class="ideas-list"></ul>
+        </div>
+        <label for="composer-text" class="visually-hidden">Your note</label>
+        <textarea id="composer-text" class="handwriting" rows="7" placeholder="Dear whoever finds this…"></textarea>
+        <p id="composer-count" class="count"></p>
+        <p id="composer-error" class="error" role="alert"></p>
+        <div class="actions">
+          <button id="composer-cancel" type="button" class="quiet">Cancel</button>
+          <button id="composer-submit" type="submit">Pin note</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

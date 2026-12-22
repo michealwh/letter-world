@@ -1,0 +1,133 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: game
+  namespace: letter-world
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: game
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: game
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+        prometheus.io/path: /actuator/prometheus
+    spec:
+      terminationGracePeriodSeconds: 40
+      # The deployment runs on a single node, where this has no effect. If agent nodes are
+      # added, it spreads the replicas across them so losing one node keeps the game up.
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app: game
+      securityContext:
+        runAsNonRoot: true
+      containers:
+        - name: game
+          image: letter-world   # replaced by the images: entry in deploy/kustomization.yaml
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+            - name: management
+              containerPort: 9090
+          env:
+            - name: REDIS_HOST
+              value: redis
+            - name: ALLOWED_ORIGINS
+              value: "*"
+            # Optional: AI note ideas. If the "openai" secret doesn't exist, the feature stays off.
+            - name: OPENAI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openai
+                  key: api-key
+                  optional: true
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: management
+            periodSeconds: 3
+            failureThreshold: 40
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: management
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: management
+            periodSeconds: 10
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              # give the ingress a moment to stop routing new players here
+              exec:
+                command: ["sleep", "5"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 320Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: game
+  namespace: letter-world
+spec:
+  selector:
+    app: game
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: game
+  namespace: letter-world
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: game
+---
+# k3s ships with Traefik, which proxies WebSockets without extra settings.
+# With no host set this answers on the server's public IP. To use a domain and HTTPS,
+# add a host and a tls section (see DEPLOY.md).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: game
+  namespace: letter-world
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: game
+                port:
+                  name: http

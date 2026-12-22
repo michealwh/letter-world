@@ -1,0 +1,31 @@
+# Everything for the k3s cluster:  kubectl apply -k deploy
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - k8s/namespaces.yaml
+  - k8s/redis.yaml
+  - k8s/game.yaml
+  - k8s/prometheus.yaml
+  - k8s/grafana.yaml
+
+# Point this at the image you pushed (see DEPLOY.md).
+images:
+  - name: letter-world
+    newName: letter-world
+    newTag: "0.2.0"
+
+# Grafana config is shared with docker-compose, so it's generated from the same files.
+configMapGenerator:
+  - name: grafana-datasources
+    namespace: monitoring
+    files:
+      - grafana/provisioning/datasources/datasource.yml
+  - name: grafana-dashboard-providers
+    namespace: monitoring
+    files:
+      - grafana/provisioning/dashboards/dashboards.yml
+  - name: grafana-dashboards
+    namespace: monitoring
+    files:
+      - grafana/dashboards/letter-world.json

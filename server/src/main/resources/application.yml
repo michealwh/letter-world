@@ -1,0 +1,52 @@
+server:
+  port: ${PORT:8080}
+  shutdown: graceful
+
+spring:
+  application:
+    name: letter-world
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      # Set SPRING_DATA_REDIS_PASSWORD in the environment if Redis needs auth.
+      timeout: 2s
+  task:
+    scheduling:
+      pool:
+        size: 2
+
+management:
+  # Metrics and health live on a separate port so they are never exposed
+  # through the public ingress, only to Prometheus and the kubelet.
+  server:
+    port: ${MANAGEMENT_PORT:9090}
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,redis
+  metrics:
+    tags:
+      application: letter-world
+
+letterworld:
+  # Comma-separated origin patterns allowed to open the WebSocket,
+  # e.g. "https://letterworld.example.com". "*" allows any origin.
+  allowed-origins: ${ALLOWED_ORIGINS:*}
+  ai:
+    api-key: ${OPENAI_API_KEY:}
+    model: ${OPENAI_MODEL:gpt-5.4-nano}
+    daily-limit: ${AI_DAILY_LIMIT:200}
+
+logging:
+  level:
+    com.letterworld: INFO
