@@ -9,7 +9,7 @@ A multiplayer side-scrolling platformer. Players pick a name, walk and jump alon
 - **Client:** Phaser 3
 - **Ops:** Docker, k3s on AWS EC2, Prometheus, Grafana
 
-The Phaser client was built with AI assistance, and AI also helped with parts of the WebSocket handling and the Grafana dashboards. I designed the backend architecture and reviewed and tested all of the code.
+I wrote the Java backend myself: the Redis sync between replicas, presence and crash handling, and note storage. I used AI assistance for the Phaser client, the Grafana dashboards, and parts of the WebSocket handling.
 
 ## How it works
 
