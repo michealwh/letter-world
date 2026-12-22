@@ -1,6 +1,9 @@
 # Letter World
 
 A multiplayer side-scrolling platformer. Players pick a name, walk and jump along a long town wall, read the notes other players pinned there, and pin their own. Notes are saved on the server, so they stay on the wall for everyone who visits later.
+<p align="center">
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/51bc919b-d0e3-4905-b86c-ffe2f3acef08" />
+</p>
 
 - **Server:** Java 21, Spring Boot 3.5 (built with Maven), WebSockets, Redis, OpenAI API for optional note ideas
 - **Client:** Phaser 3
